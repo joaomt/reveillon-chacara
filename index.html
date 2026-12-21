@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réveillon na chácara</title>
+<title>Réveillon chacrinha 2027</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
  <img class="bg" src="chacara.jpg" alt="">
  <div class="veu"></div>
  <div class="wrap">
-  <h1>Réveillon na chácara</h1>
+  <h1>Réveillon chacrinha 2027</h1>
   <div class="sub"><span><b>31/12</b> às 14h → <b>03/01</b> depois do café</span><span><b>10</b> pessoas</span><span><b>3</b> noites · <b>8</b> refeições</span></div>
   <nav class="nav"><a href="#timeline">Timeline</a><a href="#lista">Lista de compras</a></nav>
   <div class="dias" id="timeline"></div>
@@ -422,7 +422,7 @@ db.aoSair(()=>location.reload());
 db.temSessao().then(s=>s?abreLista():pedeSenha(),pedeSenha);
 
 function texto(){
- let t=`Réveillon na chácara (31/12 a 03/01) — ${st.p} pessoas\nO que falta comprar:\n`;
+ let t=`Réveillon chacrinha 2027 (31/12 a 03/01) — ${st.p} pessoas\nO que falta comprar:\n`;
  for(const [c,,its] of cats){const f=itensDe(c,its).filter(i=>!ok(i));if(!f.length)continue;t+=`\n*${c}*\n`+f.map(i=>`- ${i[1]}${qty(i)?': '+qty(i):''}`).join('\n')+'\n'}
  const lv=visiveis().filter(i=>st.lv?.[i[0]]);
  if(lv.length)t+=`\n*Quem leva o quê*\n`+lv.map(i=>`- ${i[1]}${qty(i)?' ('+qty(i)+')':''}: ${st.lv[i[0]]}`).join('\n')+'\n';
