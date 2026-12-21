@@ -90,12 +90,12 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
 .dica{font-size:13px;color:var(--mute);margin:-12px 0 18px}
 .oculta .it.ok,.oculta .it.tem{display:none}
 .lvb{display:inline-block;vertical-align:middle;min-height:30px;margin:0 0 0 8px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--mute);font:inherit;font-size:13px;line-height:28px;padding:0 10px;cursor:pointer;white-space:nowrap}
-.lvb:hover{border-color:var(--coral);color:var(--coral)}
-.lvb.tem{border:0;background:var(--coral);color:#fff;font-weight:700;line-height:30px}
-.lw{display:inline-flex;vertical-align:middle;position:relative;width:200px;max-width:calc(100% - 8px);margin:4px 0 4px 8px}
-.li{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 44px 0 12px;font-size:16px}
-.lx{position:absolute;right:0;top:0;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.lvb:hover{border-color:var(--grass);color:var(--ink)}
+.lv{display:inline-flex;vertical-align:middle;max-width:calc(100% - 8px);margin:4px 0 4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lv .lvb{flex:0 1 auto;min-height:36px;margin:0;border:0;padding:0 0 0 12px;color:var(--ink);font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.lx{flex:none;width:38px;min-height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:20px;line-height:1;cursor:pointer}
 .lx:hover{color:var(--ink)}
+.li{display:inline-block;vertical-align:middle;width:200px;max-width:calc(100% - 8px);height:44px;margin:4px 0 4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
 .x{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:24px;line-height:1;cursor:pointer}
 .x:hover{background:var(--card);color:var(--coral)}
 .add{display:flex;gap:8px;margin-top:10px}
@@ -287,7 +287,7 @@ function draw(){
  $('seg').innerHTML=[['all','Tudo'],['falta','Só o que falta'],...ps.map(p=>['p:'+p.k,`${p.n} (${p.c})`])].map(([f,l])=>`<button class="${f.startsWith('p:')?'pe':''}" data-f="${esc(f)}" aria-pressed="${st.f===f}">${esc(l)}</button>`).join('');
  $('cats').className='cats'+(st.f=='falta'?' oculta':'');
  redesenho=true;
- $('cats').innerHTML=cats.map(([t,s,its],ci)=>{const lista=itensDe(t,its).filter(it=>!pk||chave(st.lv?.[it[0]])===pk);if(pk&&!lista.length)return'';return`<div class="cat"><h3>${t}${s?`<small>${s}</small>`:''}</h3>${lista.map(it=>{const id=esc(it[0]),ok=!!st.d[it[0]];const lv=st.lv?.[it[0]];return`<div class="it${ok?' ok':''}${lv?' tem':''}"><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}"${ok?' checked':''}><span><span class="n">${esc(it[1])}</span><button type="button" class="lvb${lv?' tem':''}" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">${lv?esc(lv)+' leva':'+ quem leva'}</button>${it[4]?`<span class="o">${esc(it[4])}</span>`:''}</span></label><button class="q${it[7]||st.qo?.[it[0]]?' ed':''}" data-q="${id}" aria-label="Editar quantidade de ${esc(it[1])}">${esc(qty(it))||'+ qtd'}</button><button class="x" data-rm="${id}" aria-label="Remover ${esc(it[1])}">×</button></div>`}).join('')}${pk?'':`<form class="add" data-c="${ci}"><input class="an" id="an-${ci}" placeholder="Adicionar item" aria-label="Novo item em ${t}" autocomplete="off"><input class="aq" id="aq-${ci}" placeholder="Qtd" aria-label="Quantidade" autocomplete="off"><button aria-label="Adicionar em ${t}">+</button></form>`}</div>`}).join('');
+ $('cats').innerHTML=cats.map(([t,s,its],ci)=>{const lista=itensDe(t,its).filter(it=>!pk||chave(st.lv?.[it[0]])===pk);if(pk&&!lista.length)return'';return`<div class="cat"><h3>${t}${s?`<small>${s}</small>`:''}</h3>${lista.map(it=>{const id=esc(it[0]),ok=!!st.d[it[0]];const lv=st.lv?.[it[0]];return`<div class="it${ok?' ok':''}${lv?' tem':''}"><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}"${ok?' checked':''}><span><span class="n">${esc(it[1])}</span>${lv?`<span class="lv"><button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">${esc(lv)} leva</button><button type="button" class="lx" data-lx="${id}" aria-label="${esc(lv)} não leva mais ${esc(it[1])}">×</button></span>`:`<button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">+ quem leva</button>`}${it[4]?`<span class="o">${esc(it[4])}</span>`:''}</span></label><button class="q${it[7]||st.qo?.[it[0]]?' ed':''}" data-q="${id}" aria-label="Editar quantidade de ${esc(it[1])}">${esc(qty(it))||'+ qtd'}</button><button class="x" data-rm="${id}" aria-label="Remover ${esc(it[1])}">×</button></div>`}).join('')}${pk?'':`<form class="add" data-c="${ci}"><input class="an" id="an-${ci}" placeholder="Adicionar item" aria-label="Novo item em ${t}" autocomplete="off"><input class="aq" id="aq-${ci}" placeholder="Qtd" aria-label="Quantidade" autocomplete="off"><button aria-label="Adicionar em ${t}">+</button></form>`}</div>`}).join('');
  redesenho=false;
  for(const k in keep){const i=$(k);if(i)i.value=keep[k]}
  if(foco)$(foco)?.focus();
@@ -311,13 +311,7 @@ function abreL(id,v){
  const b=[...document.querySelectorAll('[data-l]')].find(x=>x.dataset.l===id);if(!b){editando=null;return}
  const i=document.createElement('input');i.className='li';i.id='li-'+id;i.value=v??(st.lv?.[id]||meuNome);i.autocomplete='off';
  i.placeholder='Seu nome';i.setAttribute('aria-label','Quem leva');
- editando={k:'l',id,v:i.value};
- const w=document.createElement('span'),x=document.createElement('button');w.className='lw';
- x.type='button';x.className='lx';x.textContent='×';x.setAttribute('aria-label','Ninguém leva');
- // Sem isto, tocar no × tira o foco do campo e salva o nome antes do clique.
- x.addEventListener('mousedown',e=>e.preventDefault());
- x.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();i.value='';fim(true)});
- w.append(i,x);b.replaceWith(w);i.focus();i.select?.();
+ editando={k:'l',id,v:i.value};(b.closest('.lv')||b).replaceWith(i);i.focus();i.select?.();
  let feito=false;
  const fim=ok=>{if(feito)return;feito=true;const val=i.value.trim().slice(0,30);editando=null;if(ok)salvaL(id,val);else draw()};
  i.addEventListener('input',()=>{if(editando)editando.v=i.value});
@@ -369,7 +363,7 @@ $('cats').addEventListener('change',e=>{
  grava(()=>on?db.set('marcados',id,{ok:true}):db.del('marcados',id),()=>{if(on)delete st.d[id];else st.d[id]=1});
 });
 let ultimo=null;
-$('cats').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)abre(q.dataset.q);const l=e.target.closest('[data-l]');if(l){e.preventDefault();abreL(l.dataset.l)}else if(e.target.closest('.lw'))e.preventDefault()});
+$('cats').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)abre(q.dataset.q);const l=e.target.closest('[data-l]');const lx=e.target.closest('[data-lx]');if(lx){e.preventDefault();salvaL(lx.dataset.lx,'')}else if(l){e.preventDefault();abreL(l.dataset.l)}else if(e.target.closest('.li'))e.preventDefault()});
 $('cats').addEventListener('click',async e=>{
  const b=e.target.closest('[data-rm]');if(!b)return;
  const id=b.dataset.rm,nome=b.closest('.it').querySelector('.n').textContent,tinha=!!st.d[id];
