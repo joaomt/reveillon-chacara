@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réveillon na chácara</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0f1f2e,#eaf3fb);--mute:light-dark(#566879,#9fb3c6);--line:light-dark(#dfe8f1,#1f3244);--card:light-dark(#eef5fb,#112131);--grass:#0b63b0;--grass2:rgba(4,38,78,.66);--coral:#ff6a3d;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#topo{position:relative;background:#0b5fa5;color:#fff;overflow:hidden;padding-top:clamp(70px,8vw,110px)}
+#topo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 55%;z-index:0}
+#topo .veu{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(6,52,104,.35) 0%,rgba(6,52,104,.55) 35%,rgba(5,40,82,.82) 100%)}
+#topo .wrap{position:relative;z-index:1}
+#topo h1{font-size:clamp(34px,5.5vw,52px);font-weight:800;text-shadow:0 2px 14px rgba(0,30,70,.45)}
+.sub{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 6px;font-size:17px;color:#e3f2ff;text-shadow:0 1px 8px rgba(0,30,70,.5)}
+.sub b{color:#fff;font-weight:700}
+.nav{display:flex;gap:10px;margin-top:18px;overflow-x:auto}
+.nav a{flex:none;color:#fff;text-decoration:none;background:rgba(4,38,78,.45);border:1.5px solid #ffffff66;border-radius:99px;padding:8px 16px;font-weight:500}
+.nav a:hover{background:rgba(4,38,78,.7)}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
+.dia{background:var(--grass2);border-radius:14px;padding:18px 18px 10px}
+.dia h3{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dia h3 small{font-size:14px;font-weight:400;color:#bcd9f2}
+.dia ol{list-style:none;margin:14px 0 0;padding:0}
+.dia li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-top:1px solid #ffffff26;color:#dcecfa;font-size:15px}
+.dia li time{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.dia li.ref{color:#fff}
+.dia li.ref span{font-weight:700}
+.dia li.ref span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+.dia li.vira span{color:var(--sun);font-weight:700}
+.nota{font-size:13px;color:#e3f2ff;margin-top:14px;text-shadow:0 1px 6px rgba(0,30,70,.6)}
+</style>
+<header id="topo" class="band">
+ <img class="bg" src="chacara.jpg" alt="">
+ <div class="veu"></div>
+ <div class="wrap">
+  <h1>Réveillon na chácara</h1>
+  <div class="sub"><span><b>31/12</b> às 14h → <b>03/01</b> depois do café</span><span><b>10</b> pessoas</span><span><b>3</b> noites · <b>8</b> refeições</span></div>
+  <nav class="nav"><a href="#timeline">Timeline</a><a href="#lista">Lista de compras</a></nav>
+  <div class="dias" id="timeline"></div>
+  <p class="nota">Horários sugeridos; as refeições estão marcadas em amarelo.</p>
+ </div>
+</header>
+
+<style>
+#lista h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--card);border-radius:12px;padding:4px}
+.seg button.pe[aria-pressed=true]{background:var(--coral)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--grass);color:#fff}
+.copiar{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer}
+.prog{display:flex;align-items:center;gap:14px;margin:14px 0 26px}
+.prog .tr{flex:1;height:10px;border-radius:99px;background:var(--card);overflow:hidden;max-width:420px}
+.prog .tr i{display:block;height:100%;background:var(--grass);width:0;transition:width .3s}
+.prog b{font-size:22px}
+.msg{color:var(--mute);font-size:14px}
+#txt{display:none;width:100%;min-height:160px;margin:0 0 20px;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cats{columns:2 380px;column-gap:28px}
+.cat{break-inside:avoid;margin:0 0 28px}
+.cat h3{font-size:20px;font-weight:700;padding-bottom:8px;border-bottom:3px solid var(--grass)}
+.cat h3 small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:6px;line-height:1.4}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 2px;cursor:pointer}
+.it input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;accent-color:var(--grass);cursor:pointer}
+.it .n{font-weight:500;overflow-wrap:anywhere}
+.it .o{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.it .q{min-height:44px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted var(--mute);text-underline-offset:4px}
+.it .q:hover{background:var(--card)}
+.it .q.ed{color:var(--grass)}
+.it .qi{width:120px;height:44px;border:2px solid var(--grass);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;font-weight:700}
+.it.ok .n,.it.ok .q{text-decoration:line-through;color:var(--mute)}
+.dica{font-size:13px;color:var(--mute);margin:-12px 0 18px}
+.oculta .it.ok,.oculta .it.tem{display:none}
+.lvb{display:inline-block;vertical-align:middle;min-height:30px;margin:0 0 0 8px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--mute);font:inherit;font-size:13px;line-height:28px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.lvb:hover{border-color:var(--coral);color:var(--coral)}
+.lvb.tem{border:0;background:var(--coral);color:#fff;font-weight:700;line-height:30px}
+.li{display:inline-block;vertical-align:middle;flex:none;width:170px;max-width:100%;height:36px;margin:0 0 0 8px;border:2px solid var(--coral);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.x{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:24px;line-height:1;cursor:pointer}
+.x:hover{background:var(--card);color:var(--coral)}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
+.add .an{flex:1}
+.add .aq{width:110px}
+.add button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:var(--grass);color:#fff;font-size:24px;cursor:pointer}
+#entrar{max-width:460px;margin:20px 0}
+#entrar label{display:block;font-weight:500;margin-bottom:8px}
+#entrar div{display:flex;gap:8px}
+#entrar input{flex:1;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+#entrar button{height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--grass);color:#fff;font-weight:700;cursor:pointer}
+#entrar button:disabled{opacity:.6}
+#entrar .msg{min-height:22px;margin:8px 0 0}
+[hidden]{display:none!important}
+.msg button{border:0;background:none;color:var(--coral);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 4px}
+</style>
+<section id="lista" class="band">
+ <div class="wrap">
+  <h2>Lista de compras</h2>
+  <form id="entrar" hidden>
+   <label for="senha">Senha do grupo</label>
+   <div><input id="senha" type="password" autocomplete="current-password" autocapitalize="none" required><button>Entrar</button></div>
+   <p class="msg" id="erro" aria-live="polite">Só precisa digitar uma vez neste aparelho.</p>
+  </form>
+  <p class="msg" id="sync" aria-live="polite">Conectando à lista do grupo…</p>
+  <div id="conteudo" hidden>
+  <div class="barra">
+   <div class="seg" id="seg" role="group" aria-label="Filtro"></div>
+   <button class="copiar" id="copiar">Copiar o que falta</button>
+   <span class="msg" id="msg" aria-live="polite"></span>
+  </div>
+  <div class="prog"><b id="pc">0%</b><div class="tr"><i id="pb"></i></div><span class="msg" id="pt"></span></div>
+  <p class="dica">Toque na quantidade para editar (apague o valor para voltar à calculada). Em “quem leva”, escreva o nome de quem vai trazer o item: ele sai da lista do mercado.</p>
+  <textarea id="txt" readonly aria-label="Lista em texto"></textarea>
+  <div class="cats" id="cats"></div>
+  <p class="msg">Quantidades estimadas para 10 pessoas (cerca de 500 g de carne por pessoa em cada churrasco). Cerveja e bebidas alcoólicas variam muito: ajuste a quem bebe.</p>
+  </div>
+ </div>
+</section>
+
+
+<script src="supabase.js"></script>
+<script src="dados.js"></script>
+<script>
+{
+const dias=[
+ ["Qui","31/12","chegada às 14h",[
+  ["15h","Petiscos, brejas, drinks e nargas"],
+  ["19h30","Jantar: churrasco",1],
+  ["0h","Virada do ano: espumante e uvas",2]]],
+ ["Sex","01/01","",[
+  ["10h","Café da manhã",1],
+  ["12h","Almoço: costelinha barbecue e saladona",1],
+  ["16h","Petiscos, brejas, drinks e nargas"],
+  ["20h","Jantar: hambúrguer",1]]],
+ ["Sáb","02/01","",[
+  ["9h30","Café da manhã",1],
+  ["13h","Almoço: churrasco",1],
+  ["16h","Petiscos, brejas, drinks e nargas"],
+  ["20h","Jantar: macarrão ou cachorro-quente",1]]],
+ ["Dom","03/01","volta",[
+  ["9h","Café da manhã",1]]]
+];
+document.getElementById('timeline').innerHTML=dias.map(([d,dt,t,ev])=>`<article class="dia"><h3>${d} ${dt}<small>${t}</small></h3><ol>${ev.map(([h,x,k])=>`<li class="${k==1?'ref':k==2?'vira':''}"><time>${h}</time><span>${x}</span></li>`).join('')}</ol></article>`).join('');
+
+// [id, item, qtd p/ 10 pessoas, unidade, obs, escala(1 sim/0 fixo), passo]
+const cats=[
+ ["Carnes","2 churrascos (qui e sáb), costelinha de sexta e hambúrguer",[
+  ["bov","Carne bovina (picanha, fraldinha, contrafilé)",5,"kg","2,5 kg por churrasco",1,.5],
+  ["lin","Linguiça toscana",3,"kg","1,5 kg por churrasco",1,.5],
+  ["fra","Frango (coxinha da asa, coração)",2,"kg","1 kg por churrasco",1,.5],
+  ["coa","Queijo coalho",2,"pacotes","",1,1],
+  ["pal","Pão de alho",4,"pacotes","",1,1],
+  ["csu","Costelinha suína",5,"kg","Almoço de sexta; tem bastante osso",1,.5],
+  ["bbq","Molho barbecue",3,"frascos","Para pincelar e servir à mesa",1,1],
+  ["ham","Hambúrguer",20,"un","2 por pessoa",1,1],
+  ["bac","Bacon fatiado",500,"g","",1,100]]],
+ ["Café da manhã","3 cafés: sexta, sábado e domingo",[
+  ["pfo","Pão de forma",4,"pacotes","Dura mais que pão francês",1,1],
+  ["bis","Bisnaguinha",3,"pacotes","",1,1],
+  ["ovo","Ovos",3,"dúzias","",1,1],
+  ["mus","Muçarela fatiada",800,"g","",1,100],
+  ["pre","Presunto ou peito de peru",600,"g","",1,100],
+  ["req","Requeijão",2,"copos","",1,1],
+  ["man","Manteiga ou margarina",2,"potes","",1,1],
+  ["caf","Café em pó",1,"kg","",1,.5],
+  ["lei","Leite",8,"L","",1,1],
+  ["ach","Achocolatado",1,"pacote","",1,1],
+  ["suc","Suco ou refresco",4,"L","",1,1],
+  ["bol","Bolo pronto",2,"un","",1,1],
+  ["bsc","Biscoitos",4,"pacotes","",1,1],
+  ["acu","Açúcar",2,"kg","Também para caipirinha",1,1],
+  ["ban","Banana",2,"dúzias","",1,1],
+  ["mam","Mamão",3,"un","",1,1],
+  ["mel","Melancia",1,"un","",1,1]]],
+ ["Hortifrúti","Vinagrete, saladona e hambúrguer",[
+  ["tom","Tomate",4,"kg","",1,.5],
+  ["ceb","Cebola",3,"kg","",1,.5],
+  ["cbr","Cebola roxa",2,"un","Para a saladona",1,1],
+  ["pim","Pimentão",3,"un","",1,1],
+  ["alf","Alface",4,"pés","Salada e hambúrguer",1,1],
+  ["ruc","Rúcula",2,"maços","",1,1],
+  ["pep","Pepino",4,"un","",1,1],
+  ["cen","Cenoura",4,"un","",1,1],
+  ["chv","Cheiro-verde",2,"maços","",1,1],
+  ["lim","Limão",3,"kg","Caipirinha, salada e carnes",1,.5],
+  ["mdc","Mandioca",2,"kg","Acompanha a costelinha",1,.5],
+  ["uva","Uva",1,"kg","Para a virada",1,.5]]],
+ ["Mercearia","",[
+  ["arr","Arroz",3,"kg","2 churrascos e a costelinha",1,1],
+  ["far","Farofa pronta",3,"pacotes","",1,1],
+  ["phb","Pão de hambúrguer",20,"un","",1,1],
+  ["che","Queijo cheddar ou prato fatiado",500,"g","Hambúrguer",1,100],
+  ["bfc","Batata frita congelada",2,"kg","Hambúrguer",1,.5],
+  ["bpa","Batata palha",2,"pacotes grandes","",1,1],
+  ["mil","Milho em lata",2,"latas","Saladona",1,1],
+  ["mai","Maionese",2,"potes","",1,1],
+  ["ket","Ketchup e mostarda",1,"de cada","",0,1],
+  ["sgr","Sal grosso",1,"kg","",0,1],
+  ["sal","Sal refinado",1,"kg","",0,1],
+  ["ole","Óleo",2,"L","",1,1],
+  ["aze","Azeite",1,"garrafa","",0,1],
+  ["vin","Vinagre",1,"garrafa","",0,1],
+  ["alh","Alho",300,"g","",1,100],
+  ["tem","Pimenta-do-reino e chimichurri",1,"de cada","",0,1],
+  ["pet","Petiscos (amendoim, salgadinhos, batata)",12,"pacotes","4 por tarde: quinta, sexta e sábado",1,1]]],
+ ["Sábado à noite: macarrão","Escolher uma das duas opções",[
+  ["mac","Macarrão",3,"pacotes de 500 g","",1,1],
+  ["cmo","Carne moída",1,"kg","Molho à bolonhesa",1,.5],
+  ["mol","Molho de tomate",4,"sachês","",1,1],
+  ["qra","Queijo ralado",200,"g","",1,50]]],
+ ["Sábado à noite: cachorro-quente","Ou esta",[
+  ["pdg","Pão de cachorro-quente",20,"un","2 por pessoa",1,1],
+  ["sls","Salsicha",1.5,"kg","",1,.5],
+  ["mod","Molho de tomate",3,"sachês","",1,1],
+  ["mie","Milho e ervilha",2,"latas","Batata palha já está na mercearia",1,1]]],
+ ["Bebidas e gelo","Calor de janeiro: água e gelo não podem faltar",[
+  ["agu","Água mineral",80,"L","Galões de 20 L + garrafinhas",1,10],
+  ["ref","Refrigerante",12,"garrafas de 2 L","",1,1],
+  ["cer","Cerveja",144,"latas","12 fardos; ajuste a quem bebe",1,12],
+  ["esp","Espumante",4,"garrafas","Para a virada",1,1],
+  ["cac","Cachaça ou vodka",2,"garrafas","Caipirinha",1,1],
+  ["gel","Gelo",10,"sacos de 5 kg","Comprar o mais perto possível da chácara",1,1]]],
+ ["Churrasqueira e cozinha","",[
+  ["car","Carvão",16,"kg","2 sacos de 8 kg, um por churrasco",1,1],
+  ["ace","Acendedor ou álcool em gel",1,"un","",0,1],
+  ["isq","Fósforo e isqueiro",2,"un","",0,1],
+  ["kit","Espetos, grelha, faca e tábua",1,"kit","Se a chácara não tiver",0,1],
+  ["alu","Papel-alumínio",3,"rolos","Costelinha e sobras",0,1],
+  ["fil","Filme plástico",1,"rolo","",0,1],
+  ["pot","Potes ou sacos zip para sobras",1,"kit","",0,1],
+  ["abr","Abridor e saca-rolhas",1,"un","",0,1]]],
+ ["Descartáveis e limpeza","",[
+  ["cop","Copos descartáveis",200,"un","",1,50],
+  ["gua","Guardanapo",4,"pacotes","",1,1],
+  ["pto","Papel-toalha",6,"rolos","",1,1],
+  ["phi","Papel higiênico",24,"rolos","",1,4],
+  ["lix","Sacos de lixo 100 L",2,"pacotes","",1,1],
+  ["det","Detergente",3,"un","",1,1],
+  ["esj","Esponja",4,"un","",0,1],
+  ["pan","Pano de prato",4,"un","",0,1],
+  ["sab","Sabonete",4,"un","",1,1]]]
+];
+
+let st={p:10,f:'all',d:{},rm:{},ex:[],qo:{},lv:{}};
+
+const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qty=it=>{if(it[7])return it[3]||'';if(st.qo?.[it[0]])return st.qo[it[0]];const[,,q,u,,s,stp]=it;let v=s?Math.ceil(q*st.p/10/stp-1e-9)*stp:q;if(s&&v<stp)v=stp;return nf.format(v)+' '+u};
+const $=i=>document.getElementById(i);
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const itensDe=(t,its)=>its.filter(i=>!st.rm[i[0]]).concat(st.ex.filter(e=>e.c===t).sort((a,b)=>(a.t||0)-(b.t||0)).map(e=>['x'+e.id,e.n,0,e.q,'',0,1,1]));
+const visiveis=()=>cats.flatMap(([t,,its])=>itensDe(t,its));
+const db=abreBanco();
+const sync=t=>{$('sync').textContent=t};
+const ok=i=>!!(st.d[i[0]]||st.lv?.[i[0]]);
+const chave=n=>(n||'').trim().toLocaleLowerCase('pt-BR');
+function pessoas(){const m=new Map();for(const i of visiveis()){const n=st.lv?.[i[0]];if(!n)continue;const k=chave(n);const t=n.trim(),p=m.get(k)||{k,n:t,c:0};if(t[0]!==t[0].toLowerCase()&&p.n[0]===p.n[0].toLowerCase())p.n=t;p.c++;m.set(k,p)}return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,'pt-BR'))}
+const NK='chacara-meu-nome';let meuNome='';try{meuNome=localStorage.getItem(NK)||''}catch(e){}
+const msg=t=>{$('msg').textContent=t};
+
+function draw(){
+ const keep={};let foco=null;
+ document.querySelectorAll('.add input').forEach(i=>{keep[i.id]=i.value;if(i===document.activeElement)foco=i.id});
+ const ps=pessoas();
+ if(st.f.startsWith('p:')&&!ps.some(p=>p.k===st.f.slice(2)))st.f='all';
+ const pk=st.f.startsWith('p:')?st.f.slice(2):null;
+ $('seg').innerHTML=[['all','Tudo'],['falta','Só o que falta'],...ps.map(p=>['p:'+p.k,`${p.n} (${p.c})`])].map(([f,l])=>`<button class="${f.startsWith('p:')?'pe':''}" data-f="${esc(f)}" aria-pressed="${st.f===f}">${esc(l)}</button>`).join('');
+ $('cats').className='cats'+(st.f=='falta'?' oculta':'');
+ redesenho=true;
+ $('cats').innerHTML=cats.map(([t,s,its],ci)=>{const lista=itensDe(t,its).filter(it=>!pk||chave(st.lv?.[it[0]])===pk);if(pk&&!lista.length)return'';return`<div class="cat"><h3>${t}${s?`<small>${s}</small>`:''}</h3>${lista.map(it=>{const id=esc(it[0]),ok=!!st.d[it[0]];const lv=st.lv?.[it[0]];return`<div class="it${ok?' ok':''}${lv?' tem':''}"><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}"${ok?' checked':''}><span><span class="n">${esc(it[1])}</span><button type="button" class="lvb${lv?' tem':''}" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">${lv?esc(lv)+' leva':'+ quem leva'}</button>${it[4]?`<span class="o">${esc(it[4])}</span>`:''}</span></label><button class="q${it[7]||st.qo?.[it[0]]?' ed':''}" data-q="${id}" aria-label="Editar quantidade de ${esc(it[1])}">${esc(qty(it))||'+ qtd'}</button><button class="x" data-rm="${id}" aria-label="Remover ${esc(it[1])}">×</button></div>`}).join('')}${pk?'':`<form class="add" data-c="${ci}"><input class="an" id="an-${ci}" placeholder="Adicionar item" aria-label="Novo item em ${t}" autocomplete="off"><input class="aq" id="aq-${ci}" placeholder="Qtd" aria-label="Quantidade" autocomplete="off"><button aria-label="Adicionar em ${t}">+</button></form>`}</div>`}).join('');
+ redesenho=false;
+ for(const k in keep){const i=$(k);if(i)i.value=keep[k]}
+ if(foco)$(foco)?.focus();
+ if(editando)(editando.k=='l'?abreL:abre)(editando.id,editando.v);
+ prog();
+}
+let editando=null,redesenho=false;
+function abre(id,v){
+ const b=[...document.querySelectorAll('[data-q]')].find(x=>x.dataset.q===id);if(!b){editando=null;return}
+ const it=visiveis().find(i=>i[0]===id);
+ const i=document.createElement('input');i.className='qi';i.id='qi-'+id;i.value=v??qty(it);i.autocomplete='off';
+ i.setAttribute('aria-label','Quantidade');i.placeholder=it[7]?'Qtd':'vazio = calculado';
+ editando={k:'q',id,v:i.value};b.replaceWith(i);i.focus();i.select?.();
+ let feito=false;
+ const fim=ok=>{if(feito)return;feito=true;const val=i.value.trim().slice(0,30);editando=null;if(ok)salvaQ(id,it,val);else draw()};
+ i.addEventListener('input',()=>{if(editando)editando.v=i.value});
+ i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();fim(true)}if(e.key=='Escape'){e.preventDefault();fim(false)}});
+ i.addEventListener('blur',()=>{if(!redesenho)fim(true)});
+}
+function abreL(id,v){
+ const b=[...document.querySelectorAll('[data-l]')].find(x=>x.dataset.l===id);if(!b){editando=null;return}
+ const i=document.createElement('input');i.className='li';i.id='li-'+id;i.value=v??(st.lv?.[id]||meuNome);i.autocomplete='off';
+ i.placeholder='Seu nome (vazio = ninguém)';i.setAttribute('aria-label','Quem leva');
+ editando={k:'l',id,v:i.value};b.replaceWith(i);i.focus();i.select?.();
+ let feito=false;
+ const fim=ok=>{if(feito)return;feito=true;const val=i.value.trim().slice(0,30);editando=null;if(ok)salvaL(id,val);else draw()};
+ i.addEventListener('input',()=>{if(editando)editando.v=i.value});
+ i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();fim(true)}if(e.key=='Escape'){e.preventDefault();fim(false)}});
+ i.addEventListener('blur',()=>{if(!redesenho)fim(true)});
+}
+function salvaL(id,val){
+ const old=st.lv[id]||'',tinha=!!st.d[id];
+ if(val&&val!==meuNome){meuNome=val;try{localStorage.setItem(NK,val)}catch(e){}}
+ if(val===old){draw();return}
+ if(val){st.lv[id]=val;st.d[id]=1}else{delete st.lv[id];delete st.d[id]}
+ draw();
+ grava(async()=>{
+  if(val){await db.set('leva',id,{n:val});if(!tinha)await db.set('marcados',id,{ok:true})}
+  else{await db.del('leva',id);if(tinha)await db.del('marcados',id)}
+ },()=>{if(old)st.lv[id]=old;else delete st.lv[id];if(tinha)st.d[id]=1;else delete st.d[id]});
+}
+function salvaQ(id,it,val){
+ if(it[7]){
+  const xid=id.slice(1),ex=st.ex.find(x=>x.id===xid);if(!ex||ex.q===val){draw();return}
+  const old=ex.q;ex.q=val;draw();
+  grava(()=>db.set('extras',xid,{c:ex.c,n:ex.n,q:val,t:ex.t}),()=>{ex.q=old});
+ }else{
+  const old=st.qo[id]||'';const calc=(()=>{const o=st.qo[id];delete st.qo[id];const c=qty(it);if(o)st.qo[id]=o;return c})();
+  const nv=val&&val!==calc?val:'';if(nv===old){draw();return}
+  if(nv)st.qo[id]=nv;else delete st.qo[id];draw();
+  grava(()=>nv?db.set('qtd',id,{q:nv}):db.del('qtd',id),()=>{if(old)st.qo[id]=old;else delete st.qo[id]});
+ }
+}
+function marks(){
+ for(const i of visiveis()){const c=$('c-'+i[0]);if(!c)continue;const ok=!!st.d[i[0]];c.checked=ok;c.closest('.it').classList.toggle('ok',ok)}
+ prog();
+}
+function prog(){
+ const v=visiveis(),n=v.filter(ok).length,c=v.filter(i=>st.d[i[0]]&&!st.lv?.[i[0]]).length,l=v.filter(i=>st.lv?.[i[0]]).length,pc=v.length?Math.round(n/v.length*100):0;
+ $('pc').textContent=pc+'%';$('pb').style.width=pc+'%';
+ $('pt').textContent=`${c} comprados · ${l} alguém leva · ${v.length-n} faltam`;
+}
+async function grava(fn,desfaz){
+ try{await fn();return true}catch(err){
+  desfaz();draw();msg('Não deu para salvar. Veja a internet e tente de novo.');
+  return false}
+}
+$('cats').addEventListener('change',e=>{
+ const id=e.target.dataset.id;if(!id)return;
+ const on=e.target.checked;
+ if(on)st.d[id]=1;else delete st.d[id];
+ e.target.closest('.it').classList.toggle('ok',on);prog();
+ grava(()=>on?db.set('marcados',id,{ok:true}):db.del('marcados',id),()=>{if(on)delete st.d[id];else st.d[id]=1});
+});
+let ultimo=null;
+$('cats').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)abre(q.dataset.q);const l=e.target.closest('[data-l]');if(l){e.preventDefault();abreL(l.dataset.l)}else if(e.target.closest('.li'))e.preventDefault()});
+$('cats').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rm]');if(!b)return;
+ const id=b.dataset.rm,nome=b.closest('.it').querySelector('.n').textContent,tinha=!!st.d[id];
+ delete st.d[id];
+ if(id[0]=='x'){
+  const xid=id.slice(1),ex=st.ex.find(x=>x.id===xid);if(!ex)return;
+  st.ex=st.ex.filter(x=>x.id!==xid);draw();
+  ultimo={t:'ex',ex,tinha};
+  if(await grava(async()=>{await db.del('extras',xid);if(tinha)await db.del('marcados',id)},()=>{st.ex.push(ex);if(tinha)st.d[id]=1}))desfazer(nome);
+ }else{
+  st.rm[id]=1;draw();
+  ultimo={t:'rm',id,tinha};
+  if(await grava(async()=>{await db.set('removidos',id,{x:true});if(tinha)await db.del('marcados',id)},()=>{delete st.rm[id];if(tinha)st.d[id]=1}))desfazer(nome);
+ }
+});
+function desfazer(nome){
+ const m=$('msg');m.textContent=`"${nome}" removido.`;
+ const b=document.createElement('button');b.textContent='Desfazer';m.append(b);
+ b.onclick=async()=>{
+  const u=ultimo;ultimo=null;msg('');if(!u)return;
+  if(u.t=='ex'){st.ex.push(u.ex);if(u.tinha)st.d['x'+u.ex.id]=1;draw();grava(async()=>{await db.set('extras',u.ex.id,{c:u.ex.c,n:u.ex.n,q:u.ex.q,t:u.ex.t});if(u.tinha)await db.set('marcados','x'+u.ex.id,{ok:true})},()=>{st.ex=st.ex.filter(x=>x.id!==u.ex.id)})}
+  else{delete st.rm[u.id];if(u.tinha)st.d[u.id]=1;draw();grava(async()=>{await db.del('removidos',u.id);if(u.tinha)await db.set('marcados',u.id,{ok:true})},()=>{st.rm[u.id]=1})}
+ };
+}
+$('cats').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target,ci=f.dataset.c,n=$('an-'+ci).value.trim().slice(0,80),q=$('aq-'+ci).value.trim().slice(0,30);
+ if(!n){$('an-'+ci).focus();return}
+ const ex={id:rid(),c:cats[ci][0],n,q,t:Date.now()};
+ st.ex.push(ex);$('an-'+ci).value='';$('aq-'+ci).value='';draw();$('an-'+ci).focus();
+ grava(()=>db.set('extras',ex.id,{c:ex.c,n:ex.n,q:ex.q,t:ex.t}),()=>{st.ex=st.ex.filter(x=>x.id!==ex.id)});
+});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.f=b.dataset.f;draw()});
+
+const ONLINE='Lista compartilhada: o que alguém marca, remove ou adiciona aparece para todo mundo.';
+const mapa=(m,f)=>{const o={};for(const[id,v]of m){const r=f(v);if(r)o[id]=r}return o};
+const txt30=v=>typeof v=='string'?v.slice(0,30):'';
+db.ouve('marcados',m=>{st.d=mapa(m,v=>v.ok?1:0);marks()});
+db.ouve('removidos',m=>{st.rm=mapa(m,v=>v.x?1:0);draw()});
+db.ouve('qtd',m=>{st.qo=mapa(m,v=>txt30(v.q));draw()});
+db.ouve('leva',m=>{st.lv=mapa(m,v=>txt30(v.n));draw()});
+db.ouve('extras',m=>{st.ex=[...m].filter(([,v])=>typeof v.n=='string'&&cats.some(c=>c[0]===v.c)).map(([id,v])=>({id,c:v.c,n:v.n.slice(0,80),q:txt30(v.q),t:+v.t||0}));draw()});
+db.aoEstado(on=>{
+ if(on){$('conteudo').hidden=false;sync(ONLINE);if($('msg').textContent.startsWith('Não deu para salvar'))msg('')}
+ else sync('Sem conexão com a lista do grupo: o que você mudar agora não vai ser salvo. Tentando de novo quando a internet voltar.');
+});
+const pedeSenha=()=>{$('conteudo').hidden=true;$('entrar').hidden=false;sync('')};
+const abreLista=()=>{$('entrar').hidden=true;sync('Conectando à lista do grupo…');db.conecta()};
+$('entrar').addEventListener('submit',async e=>{
+ e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('erro').textContent='Entrando…';
+ try{await db.entra($('senha').value);$('senha').value='';abreLista()}
+ catch(err){$('erro').textContent=err?.code==='invalid_credentials'?'Senha errada. Confira com o grupo.':'Não deu para entrar agora. Veja a internet e tente de novo.'}
+ finally{b.disabled=false}
+});
+db.aoSair(()=>location.reload());
+db.temSessao().then(s=>s?abreLista():pedeSenha(),pedeSenha);
+
+function texto(){
+ let t=`Réveillon na chácara (31/12 a 03/01) — ${st.p} pessoas\nO que falta comprar:\n`;
+ for(const [c,,its] of cats){const f=itensDe(c,its).filter(i=>!ok(i));if(!f.length)continue;t+=`\n*${c}*\n`+f.map(i=>`- ${i[1]}${qty(i)?': '+qty(i):''}`).join('\n')+'\n'}
+ const lv=visiveis().filter(i=>st.lv?.[i[0]]);
+ if(lv.length)t+=`\n*Quem leva o quê*\n`+lv.map(i=>`- ${i[1]}${qty(i)?' ('+qty(i)+')':''}: ${st.lv[i[0]]}`).join('\n')+'\n';
+ return t;
+}
+$('copiar').onclick=async()=>{
+ const t=texto();
+ try{await navigator.clipboard.writeText(t);msg('Copiado! É só colar no grupo.');$('txt').style.display='none'}
+ catch(e){const a=$('txt');a.value=t;a.style.display='block';a.select();msg('Não deu para copiar direto: selecione o texto abaixo.')}
+};
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+project_id = "reveillon-chacara"
+
+[auth]
+enable_signup = false
