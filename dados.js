@@ -1,7 +1,7 @@
 // Acesso ao banco do grupo (Supabase). Cada documento é uma linha (col, id, dados) da tabela "lista".
 // A chave abaixo é pública por natureza: quem protege os dados é a senha do grupo + RLS.
 window.abreBanco = function () {
-  const COLS = ['marcados', 'removidos', 'extras', 'qtd', 'leva'];
+  const COLS = ['marcados', 'removidos', 'extras', 'qtd', 'leva', 'grupos'];
   const EMAIL = 'grupo@chacara.example';
   const sb = supabase.createClient('https://aoshxfruvxcwxohdyldw.supabase.co', 'sb_publishable_qO2c5_dWxA98NDsczcB3sQ_wAXq5Xzy', {
     auth: { storageKey: 'chacara-sessao', detectSessionInUrl: false },

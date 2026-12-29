@@ -76,6 +76,15 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
 .cats{columns:2 380px;column-gap:28px}
 .cat{break-inside:avoid;margin:0 0 28px}
 .cat h3{font-size:20px;font-weight:700;padding-bottom:8px;border-bottom:3px solid var(--grass)}
+.cat h3{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cat h3>span{overflow-wrap:anywhere}
+.xg{flex:none;min-height:44px;margin:-12px 0 -8px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:14px;cursor:pointer}
+.xg:hover{background:var(--card);color:var(--ink)}
+#novo{max-width:460px;margin:0 0 28px}
+#novo label{display:block;font-size:20px;font-weight:700;margin-bottom:8px}
+#aviso{position:fixed;z-index:5;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 6px 24px #0004}
+#aviso span{overflow-wrap:anywhere}
+#aviso button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--grass);color:#fff;font-weight:700;cursor:pointer}
 .cat h3 small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:6px;line-height:1.4}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
 .it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 2px;cursor:pointer}
@@ -132,14 +141,18 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
   <p class="dica">Toque na quantidade para editar (apague o valor para voltar à calculada). Em “quem leva”, escreva o nome de quem vai trazer o item: ele sai da lista do mercado.</p>
   <textarea id="txt" readonly aria-label="Lista em texto"></textarea>
   <div class="cats" id="cats"></div>
+  <form class="add" id="novo">
+   <input class="an" id="ng" placeholder="Nome do grupo novo" aria-label="Nome do grupo novo" maxlength="60" autocomplete="off"><button aria-label="Adicionar grupo">+</button>
+  </form>
   <p class="msg">Quantidades estimadas para 10 pessoas (cerca de 500 g de carne por pessoa em cada churrasco). Cerveja e bebidas alcoólicas variam muito: ajuste a quem bebe.</p>
   </div>
  </div>
 </section>
+<div id="aviso" role="status" hidden></div>
 
 
 <script src="supabase.js"></script>
-<script src="dados.js"></script>
+<script src="dados.js?v=2"></script>
 <script>
 {
 const dias=[
@@ -261,7 +274,7 @@ const cats=[
   ["sab","Sabonete",4,"un","",1,1]]]
 ];
 
-let st={p:10,f:'all',d:{},rm:{},ex:[],qo:{},lv:{}};
+let st={p:10,f:'all',d:{},rm:{},ex:[],qo:{},lv:{},gr:[]};
 
 const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -269,7 +282,11 @@ const qty=it=>{if(it[7])return it[3]||'';if(st.qo?.[it[0]])return st.qo[it[0]];c
 const $=i=>document.getElementById(i);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const itensDe=(t,its)=>its.filter(i=>!st.rm[i[0]]).concat(st.ex.filter(e=>e.c===t).sort((a,b)=>(a.t||0)-(b.t||0)).map(e=>['x'+e.id,e.n,0,e.q,'',0,1,1]));
-const visiveis=()=>cats.flatMap(([t,,its])=>itensDe(t,its));
+// Grupos na tela. c é a chave gravada nos itens extras: o título nos de fábrica, o id nos criados aqui.
+const grupos=()=>cats.map(([t,s,its],i)=>({id:String(i),c:t,t,s,its}))
+ .concat([...st.gr].sort((a,b)=>a.t-b.t).map(g=>({id:g.id,c:g.id,t:g.n,s:'',its:[]})))
+ .filter(g=>!st.rm['grupo'+g.id]);
+const visiveis=()=>grupos().flatMap(g=>itensDe(g.c,g.its));
 const db=abreBanco();
 const sync=t=>{$('sync').textContent=t};
 const ok=i=>!!(st.d[i[0]]||st.lv?.[i[0]]);
@@ -287,7 +304,7 @@ function draw(){
  $('seg').innerHTML=[['all','Tudo'],['falta','Só o que falta'],...ps.map(p=>['p:'+p.k,`${p.n} (${p.c})`])].map(([f,l])=>`<button class="${f.startsWith('p:')?'pe':''}" data-f="${esc(f)}" aria-pressed="${st.f===f}">${esc(l)}</button>`).join('');
  $('cats').className='cats'+(st.f=='falta'?' oculta':'');
  redesenho=true;
- $('cats').innerHTML=cats.map(([t,s,its],ci)=>{const lista=itensDe(t,its).filter(it=>!pk||chave(st.lv?.[it[0]])===pk);if(pk&&!lista.length)return'';return`<div class="cat"><h3>${t}${s?`<small>${s}</small>`:''}</h3>${lista.map(it=>{const id=esc(it[0]),ok=!!st.d[it[0]];const lv=st.lv?.[it[0]];return`<div class="it${ok?' ok':''}${lv?' tem':''}"><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}"${ok?' checked':''}><span><span class="n">${esc(it[1])}</span>${lv?`<span class="lv"><button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">${esc(lv)} leva</button><button type="button" class="lx" data-lx="${id}" aria-label="${esc(lv)} não leva mais ${esc(it[1])}">×</button></span>`:`<button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">+ quem leva</button>`}${it[4]?`<span class="o">${esc(it[4])}</span>`:''}</span></label><button class="q${it[7]||st.qo?.[it[0]]?' ed':''}" data-q="${id}" aria-label="Editar quantidade de ${esc(it[1])}">${esc(qty(it))||'+ qtd'}</button><button class="x" data-rm="${id}" aria-label="Remover ${esc(it[1])}">×</button></div>`}).join('')}${pk?'':`<form class="add" data-c="${ci}"><input class="an" id="an-${ci}" placeholder="Adicionar item" aria-label="Novo item em ${t}" autocomplete="off"><input class="aq" id="aq-${ci}" placeholder="Qtd" aria-label="Quantidade" autocomplete="off"><button aria-label="Adicionar em ${t}">+</button></form>`}</div>`}).join('');
+ $('cats').innerHTML=grupos().map(g=>{const ci=g.id,t=esc(g.t),s=esc(g.s),lista=itensDe(g.c,g.its).filter(it=>!pk||chave(st.lv?.[it[0]])===pk);if(pk&&!lista.length)return'';return`<div class="cat"><h3><span>${t}${s?`<small>${s}</small>`:''}</span>${pk?'':`<button type="button" class="xg" data-xg="${ci}" aria-label="Excluir o grupo ${t}">Excluir</button>`}</h3>${lista.map(it=>{const id=esc(it[0]),ok=!!st.d[it[0]];const lv=st.lv?.[it[0]];return`<div class="it${ok?' ok':''}${lv?' tem':''}"><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}"${ok?' checked':''}><span><span class="n">${esc(it[1])}</span>${lv?`<span class="lv"><button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">${esc(lv)} leva</button><button type="button" class="lx" data-lx="${id}" aria-label="${esc(lv)} não leva mais ${esc(it[1])}">×</button></span>`:`<button type="button" class="lvb" data-l="${id}" aria-label="Quem leva ${esc(it[1])}">+ quem leva</button>`}${it[4]?`<span class="o">${esc(it[4])}</span>`:''}</span></label><button class="q${it[7]||st.qo?.[it[0]]?' ed':''}" data-q="${id}" aria-label="Editar quantidade de ${esc(it[1])}">${esc(qty(it))||'+ qtd'}</button><button class="x" data-rm="${id}" aria-label="Remover ${esc(it[1])}">×</button></div>`}).join('')}${pk?'':`<form class="add" data-c="${ci}"><input class="an" id="an-${ci}" placeholder="Adicionar item" aria-label="Novo item em ${t}" autocomplete="off"><input class="aq" id="aq-${ci}" placeholder="Qtd" aria-label="Quantidade" autocomplete="off"><button aria-label="Adicionar em ${t}">+</button></form>`}</div>`}).join('');
  redesenho=false;
  for(const k in keep){const i=$(k);if(i)i.value=keep[k]}
  if(foco)$(foco)?.focus();
@@ -379,20 +396,42 @@ $('cats').addEventListener('click',async e=>{
   if(await grava(async()=>{await db.set('removidos',id,{x:true});if(tinha)await db.del('marcados',id)},()=>{delete st.rm[id];if(tinha)st.d[id]=1}))desfazer(nome);
  }
 });
+let fimAviso=0;
 function desfazer(nome){
- const m=$('msg');m.textContent=`"${nome}" removido.`;
- const b=document.createElement('button');b.textContent='Desfazer';m.append(b);
+ // Fixo no rodapé: o item excluído pode estar longe do topo da lista.
+ const m=$('aviso'),x=document.createElement('span');x.textContent=`"${nome}" excluído.`;
+ const b=document.createElement('button');b.type='button';b.textContent='Desfazer';m.replaceChildren(x,b);m.hidden=false;
+ clearTimeout(fimAviso);fimAviso=setTimeout(()=>{m.hidden=true},12000);
  b.onclick=async()=>{
-  const u=ultimo;ultimo=null;msg('');if(!u)return;
+  const u=ultimo;ultimo=null;m.hidden=true;if(!u)return;
   if(u.t=='ex'){st.ex.push(u.ex);if(u.tinha)st.d['x'+u.ex.id]=1;draw();grava(async()=>{await db.set('extras',u.ex.id,{c:u.ex.c,n:u.ex.n,q:u.ex.q,t:u.ex.t});if(u.tinha)await db.set('marcados','x'+u.ex.id,{ok:true})},()=>{st.ex=st.ex.filter(x=>x.id!==u.ex.id)})}
   else{delete st.rm[u.id];if(u.tinha)st.d[u.id]=1;draw();grava(async()=>{await db.del('removidos',u.id);if(u.tinha)await db.set('marcados',u.id,{ok:true})},()=>{st.rm[u.id]=1})}
  };
 }
+$('cats').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-xg]');if(!b)return;
+ const g=grupos().find(g=>g.id===b.dataset.xg);if(!g)return;
+ const n=itensDe(g.c,g.its).length,id='grupo'+g.id;
+ if(n&&!confirm(`Excluir o grupo "${g.t}" com ${n} ${n==1?'item':'itens'}? Ele some da lista de todo mundo.`))return;
+ // Só esconde: marcações e itens do grupo ficam guardados para o "Desfazer".
+ st.rm[id]=1;draw();ultimo={t:'rm',id,tinha:false};
+ if(await grava(()=>db.set('removidos',id,{x:true}),()=>{delete st.rm[id]}))desfazer(g.t);
+});
+$('novo').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('ng').value.trim().slice(0,60);if(!n){$('ng').focus();return}
+ const ja=grupos().find(g=>chave(g.t)===chave(n)),g=ja||{id:'c'+rid(),n,t:Date.now()};
+ $('ng').value='';if(st.f!='falta')st.f='all';
+ if(!ja)st.gr.push(g);
+ draw();$('an-'+g.id).focus();
+ if(!ja)grava(()=>db.set('grupos',g.id,{n:g.n,t:g.t}),()=>{st.gr=st.gr.filter(x=>x.id!==g.id)});
+});
 $('cats').addEventListener('submit',e=>{
  e.preventDefault();
  const f=e.target,ci=f.dataset.c,n=$('an-'+ci).value.trim().slice(0,80),q=$('aq-'+ci).value.trim().slice(0,30);
  if(!n){$('an-'+ci).focus();return}
- const ex={id:rid(),c:cats[ci][0],n,q,t:Date.now()};
+ const g=grupos().find(g=>g.id===ci);if(!g)return;
+ const ex={id:rid(),c:g.c,n,q,t:Date.now()};
  st.ex.push(ex);$('an-'+ci).value='';$('aq-'+ci).value='';draw();$('an-'+ci).focus();
  grava(()=>db.set('extras',ex.id,{c:ex.c,n:ex.n,q:ex.q,t:ex.t}),()=>{st.ex=st.ex.filter(x=>x.id!==ex.id)});
 });
@@ -405,7 +444,8 @@ db.ouve('marcados',m=>{st.d=mapa(m,v=>v.ok?1:0);marks()});
 db.ouve('removidos',m=>{st.rm=mapa(m,v=>v.x?1:0);draw()});
 db.ouve('qtd',m=>{st.qo=mapa(m,v=>txt30(v.q));draw()});
 db.ouve('leva',m=>{st.lv=mapa(m,v=>txt30(v.n));draw()});
-db.ouve('extras',m=>{st.ex=[...m].filter(([,v])=>typeof v.n=='string'&&cats.some(c=>c[0]===v.c)).map(([id,v])=>({id,c:v.c,n:v.n.slice(0,80),q:txt30(v.q),t:+v.t||0}));draw()});
+db.ouve('grupos',m=>{st.gr=[...m].filter(([,v])=>typeof v.n=='string'&&v.n).map(([id,v])=>({id,n:v.n.slice(0,60),t:+v.t||0}));draw()});
+db.ouve('extras',m=>{st.ex=[...m].filter(([,v])=>typeof v.n=='string'&&typeof v.c=='string').map(([id,v])=>({id,c:v.c,n:v.n.slice(0,80),q:txt30(v.q),t:+v.t||0}));draw()});
 db.aoEstado(on=>{
  if(on){$('conteudo').hidden=false;sync(ONLINE);if($('msg').textContent.startsWith('Não deu para salvar'))msg('')}
  else sync('Sem conexão com a lista do grupo: o que você mudar agora não vai ser salvo. Tentando de novo quando a internet voltar.');
@@ -423,7 +463,7 @@ db.temSessao().then(s=>s?abreLista():pedeSenha(),pedeSenha);
 
 function texto(){
  let t=`Réveillon chacrinha 2027 (31/12 a 03/01) — ${st.p} pessoas\nO que falta comprar:\n`;
- for(const [c,,its] of cats){const f=itensDe(c,its).filter(i=>!ok(i));if(!f.length)continue;t+=`\n*${c}*\n`+f.map(i=>`- ${i[1]}${qty(i)?': '+qty(i):''}`).join('\n')+'\n'}
+ for(const {c,t:nome,its} of grupos()){const f=itensDe(c,its).filter(i=>!ok(i));if(!f.length)continue;t+=`\n*${nome}*\n`+f.map(i=>`- ${i[1]}${qty(i)?': '+qty(i):''}`).join('\n')+'\n'}
  const lv=visiveis().filter(i=>st.lv?.[i[0]]);
  if(lv.length)t+=`\n*Quem leva o quê*\n`+lv.map(i=>`- ${i[1]}${qty(i)?' ('+qty(i)+')':''}: ${st.lv[i[0]]}`).join('\n')+'\n';
  return t;
