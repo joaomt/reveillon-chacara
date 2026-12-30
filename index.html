@@ -91,9 +91,8 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
 .it input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;accent-color:var(--grass);cursor:pointer}
 .it .n{font-weight:500;overflow-wrap:anywhere}
 .it .o{display:block;font-size:13px;color:var(--mute);line-height:1.4}
-.it .q{min-height:44px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted var(--mute);text-underline-offset:4px}
+.it .q{min-height:44px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:700;max-width:140px;text-align:right;line-height:1.3;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted var(--mute);text-underline-offset:4px}
 .it .q:hover{background:var(--card)}
-.it .q.ed{color:var(--grass)}
 .it .qi{width:120px;height:44px;border:2px solid var(--grass);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;font-weight:700}
 .it.ok .n,.it.ok .q{text-decoration:line-through;color:var(--mute)}
 .dica{font-size:13px;color:var(--mute);margin:-12px 0 18px}
@@ -138,13 +137,12 @@ input:focus-visible{outline:2px solid var(--grass);outline-offset:0}
    <span class="msg" id="msg" aria-live="polite"></span>
   </div>
   <div class="prog"><b id="pc">0%</b><div class="tr"><i id="pb"></i></div><span class="msg" id="pt"></span></div>
-  <p class="dica">Toque na quantidade para editar (apague o valor para voltar à calculada). Em “quem leva”, escreva o nome de quem vai trazer o item: ele sai da lista do mercado.</p>
+  <p class="dica">Toque na quantidade para editar. Em “quem leva”, escreva o nome de quem vai trazer o item: ele sai da lista do mercado.</p>
   <textarea id="txt" readonly aria-label="Lista em texto"></textarea>
   <div class="cats" id="cats"></div>
   <form class="add" id="novo">
    <input class="an" id="ng" placeholder="Nome do grupo novo" aria-label="Nome do grupo novo" maxlength="60" autocomplete="off"><button aria-label="Adicionar grupo">+</button>
   </form>
-  <p class="msg">Quantidades estimadas para 10 pessoas (cerca de 500 g de carne por pessoa em cada churrasco). Cerveja e bebidas alcoólicas variam muito: ajuste a quem bebe.</p>
   </div>
  </div>
 </section>
@@ -175,104 +173,8 @@ const dias=[
 ];
 document.getElementById('timeline').innerHTML=dias.map(([d,dt,t,ev])=>`<article class="dia"><h3>${d} ${dt}<small>${t}</small></h3><ol>${ev.map(([h,x,k])=>`<li class="${k==1?'ref':k==2?'vira':''}"><time>${h}</time><span>${x}</span></li>`).join('')}</ol></article>`).join('');
 
-// [id, item, qtd p/ 10 pessoas, unidade, obs, escala(1 sim/0 fixo), passo]
-const cats=[
- ["Carnes","2 churrascos (qui e sáb), costelinha de sexta e hambúrguer",[
-  ["bov","Carne bovina (picanha, fraldinha, contrafilé)",5,"kg","2,5 kg por churrasco",1,.5],
-  ["lin","Linguiça toscana",3,"kg","1,5 kg por churrasco",1,.5],
-  ["fra","Frango (coxinha da asa, coração)",2,"kg","1 kg por churrasco",1,.5],
-  ["coa","Queijo coalho",2,"pacotes","",1,1],
-  ["pal","Pão de alho",4,"pacotes","",1,1],
-  ["csu","Costelinha suína",5,"kg","Almoço de sexta; tem bastante osso",1,.5],
-  ["bbq","Molho barbecue",3,"frascos","Para pincelar e servir à mesa",1,1],
-  ["ham","Hambúrguer",20,"un","2 por pessoa",1,1],
-  ["bac","Bacon fatiado",500,"g","",1,100]]],
- ["Café da manhã","3 cafés: sexta, sábado e domingo",[
-  ["pfo","Pão de forma",4,"pacotes","Dura mais que pão francês",1,1],
-  ["bis","Bisnaguinha",3,"pacotes","",1,1],
-  ["ovo","Ovos",3,"dúzias","",1,1],
-  ["mus","Muçarela fatiada",800,"g","",1,100],
-  ["pre","Presunto ou peito de peru",600,"g","",1,100],
-  ["req","Requeijão",2,"copos","",1,1],
-  ["man","Manteiga ou margarina",2,"potes","",1,1],
-  ["caf","Café em pó",1,"kg","",1,.5],
-  ["lei","Leite",8,"L","",1,1],
-  ["ach","Achocolatado",1,"pacote","",1,1],
-  ["suc","Suco ou refresco",4,"L","",1,1],
-  ["bol","Bolo pronto",2,"un","",1,1],
-  ["bsc","Biscoitos",4,"pacotes","",1,1],
-  ["acu","Açúcar",2,"kg","Também para caipirinha",1,1],
-  ["ban","Banana",2,"dúzias","",1,1],
-  ["mam","Mamão",3,"un","",1,1],
-  ["mel","Melancia",1,"un","",1,1]]],
- ["Hortifrúti","Vinagrete, saladona e hambúrguer",[
-  ["tom","Tomate",4,"kg","",1,.5],
-  ["ceb","Cebola",3,"kg","",1,.5],
-  ["cbr","Cebola roxa",2,"un","Para a saladona",1,1],
-  ["pim","Pimentão",3,"un","",1,1],
-  ["alf","Alface",4,"pés","Salada e hambúrguer",1,1],
-  ["ruc","Rúcula",2,"maços","",1,1],
-  ["pep","Pepino",4,"un","",1,1],
-  ["cen","Cenoura",4,"un","",1,1],
-  ["chv","Cheiro-verde",2,"maços","",1,1],
-  ["lim","Limão",3,"kg","Caipirinha, salada e carnes",1,.5],
-  ["mdc","Mandioca",2,"kg","Acompanha a costelinha",1,.5],
-  ["uva","Uva",1,"kg","Para a virada",1,.5]]],
- ["Mercearia","",[
-  ["arr","Arroz",3,"kg","2 churrascos e a costelinha",1,1],
-  ["far","Farofa pronta",3,"pacotes","",1,1],
-  ["phb","Pão de hambúrguer",20,"un","",1,1],
-  ["che","Queijo cheddar ou prato fatiado",500,"g","Hambúrguer",1,100],
-  ["bfc","Batata frita congelada",2,"kg","Hambúrguer",1,.5],
-  ["bpa","Batata palha",2,"pacotes grandes","",1,1],
-  ["mil","Milho em lata",2,"latas","Saladona",1,1],
-  ["mai","Maionese",2,"potes","",1,1],
-  ["ket","Ketchup e mostarda",1,"de cada","",0,1],
-  ["sgr","Sal grosso",1,"kg","",0,1],
-  ["sal","Sal refinado",1,"kg","",0,1],
-  ["ole","Óleo",2,"L","",1,1],
-  ["aze","Azeite",1,"garrafa","",0,1],
-  ["vin","Vinagre",1,"garrafa","",0,1],
-  ["alh","Alho",300,"g","",1,100],
-  ["tem","Pimenta-do-reino e chimichurri",1,"de cada","",0,1],
-  ["pet","Petiscos (amendoim, salgadinhos, batata)",12,"pacotes","4 por tarde: quinta, sexta e sábado",1,1]]],
- ["Sábado à noite: macarrão","Escolher uma das duas opções",[
-  ["mac","Macarrão",3,"pacotes de 500 g","",1,1],
-  ["cmo","Carne moída",1,"kg","Molho à bolonhesa",1,.5],
-  ["mol","Molho de tomate",4,"sachês","",1,1],
-  ["qra","Queijo ralado",200,"g","",1,50]]],
- ["Sábado à noite: cachorro-quente","Ou esta",[
-  ["pdg","Pão de cachorro-quente",20,"un","2 por pessoa",1,1],
-  ["sls","Salsicha",1.5,"kg","",1,.5],
-  ["mod","Molho de tomate",3,"sachês","",1,1],
-  ["mie","Milho e ervilha",2,"latas","Batata palha já está na mercearia",1,1]]],
- ["Bebidas e gelo","Calor de janeiro: água e gelo não podem faltar",[
-  ["agu","Água mineral",80,"L","Galões de 20 L + garrafinhas",1,10],
-  ["ref","Refrigerante",12,"garrafas de 2 L","",1,1],
-  ["cer","Cerveja",144,"latas","12 fardos; ajuste a quem bebe",1,12],
-  ["esp","Espumante",4,"garrafas","Para a virada",1,1],
-  ["cac","Cachaça ou vodka",2,"garrafas","Caipirinha",1,1],
-  ["gel","Gelo",10,"sacos de 5 kg","Comprar o mais perto possível da chácara",1,1]]],
- ["Churrasqueira e cozinha","",[
-  ["car","Carvão",16,"kg","2 sacos de 8 kg, um por churrasco",1,1],
-  ["ace","Acendedor ou álcool em gel",1,"un","",0,1],
-  ["isq","Fósforo e isqueiro",2,"un","",0,1],
-  ["kit","Espetos, grelha, faca e tábua",1,"kit","Se a chácara não tiver",0,1],
-  ["alu","Papel-alumínio",3,"rolos","Costelinha e sobras",0,1],
-  ["fil","Filme plástico",1,"rolo","",0,1],
-  ["pot","Potes ou sacos zip para sobras",1,"kit","",0,1],
-  ["abr","Abridor e saca-rolhas",1,"un","",0,1]]],
- ["Descartáveis e limpeza","",[
-  ["cop","Copos descartáveis",200,"un","",1,50],
-  ["gua","Guardanapo",4,"pacotes","",1,1],
-  ["pto","Papel-toalha",6,"rolos","",1,1],
-  ["phi","Papel higiênico",24,"rolos","",1,4],
-  ["lix","Sacos de lixo 100 L",2,"pacotes","",1,1],
-  ["det","Detergente",3,"un","",1,1],
-  ["esj","Esponja",4,"un","",0,1],
-  ["pan","Pano de prato",4,"un","",0,1],
-  ["sab","Sabonete",4,"un","",1,1]]]
-];
+// A lista inteira fica no banco (grupos + extras); aqui não há mais itens fixos.
+const cats=[];
 
 let st={p:10,f:'all',d:{},rm:{},ex:[],qo:{},lv:{},gr:[]};
 
